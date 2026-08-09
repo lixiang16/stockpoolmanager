@@ -1,0 +1,31 @@
+# 复制本文件为 config.yaml 后按本机路径修改
+# copy:  config.example.yaml  →  config.yaml
+
+tdx:
+  # 通达信自定义板块目录（含 blocknew.cfg 与 *.blk）
+  blocknew_dir: "D:/path/to/tdx/T0002/blocknew"
+  # 股票名称表；空则自动从 T0002/hq_cache/infoharbor_ex.code 推导
+  name_file: ""
+  # 日线文件；空则默认 vipdoc/sz/lday/sz000001.day
+  dayline_file: ""
+
+levels:
+  - key: pool
+    label: 票池
+    required: true
+  - key: strategy
+    label: 策略
+    required: false
+  - key: trade
+    label: 买卖
+    required: false
+
+mounts: []
+
+export:
+  dir: "output"
+  formats:
+    - csv
+    - json
+  open_after_generate: true
+  multi_value_sep: "｜"

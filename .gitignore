@@ -1,0 +1,49 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.python-version
+
+# 测试与工具缓存
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# 本机路径配置（请复制 config.example.yaml 为 config.yaml）
+/config.yaml
+
+# 生成结果（票池导出、运行日志）
+output/
+*.xlsx
+
+# 根目录历史残留导出（若曾手动拷贝）
+/股票明细.csv
+/股票明细.json
+/板块清单.csv
+/生成报告.txt
+/无票池股票.csv
+
+# 日志与临时文件
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+Desktop.ini
+*:Zone.Identifier
+
+# 编辑器 / IDE
+.idea/
+.vscode/
+*.swp
+*~

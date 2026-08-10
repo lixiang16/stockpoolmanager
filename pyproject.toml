@@ -8,8 +8,17 @@ dependencies = [
     "pyyaml>=6.0.3",
 ]
 
+[project.optional-dependencies]
+# TdxQuant 写入需要（tqcenter 依赖 numpy/pandas）
+tdxquant = [
+    "numpy>=2.5.2",
+    "pandas>=3.0.5",
+]
+
 [project.scripts]
 poolkit = "poolkit.cli:main"
+tdxwrite = "tdxwrite.cli:main"
+tdxselect = "tdxselect.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.12.3,<0.13.0"]
@@ -23,3 +32,9 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+# 国内镜像（uv 默认从此拉取依赖）
+[[tool.uv.index]]
+name = "tuna"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

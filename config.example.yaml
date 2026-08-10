@@ -2,6 +2,8 @@
 # copy:  config.example.yaml  →  config.yaml
 
 tdx:
+  # 通达信安装根目录（含 TdxW.exe；TdxQuant 写入时需含 PYPlugins/user）
+  install_dir: "D:/path/to/tdx"
   # 通达信自定义板块目录（含 blocknew.cfg 与 *.blk）
   blocknew_dir: "D:/path/to/tdx/T0002/blocknew"
   # 股票名称表；空则自动从 T0002/hq_cache/infoharbor_ex.code 推导
@@ -16,6 +18,9 @@ levels:
   - key: strategy
     label: 策略
     required: false
+  - key: observe
+    label: 观测
+    required: false
   - key: trade
     label: 买卖
     required: false
@@ -29,3 +34,24 @@ export:
     - json
   open_after_generate: true
   multi_value_sep: "｜"
+
+# 条件选股（tdxselect）：范围 × 公式 → output/select + 通达信板块覆盖
+select:
+  universes:
+    - name: "选择范围"
+      block_code: "XZFW"
+  kline_count: 120
+  output_subdir: "select"
+  formulas:
+    pool:
+      # arg 留空 = 使用通达信公式管理器中该条件选股的默认参数
+      - { name: "MACD红1区", arg: "", block_code: "PC_MACDH1" }
+      - { name: "MACD红2区", arg: "", block_code: "PC_MACDH2" }
+      - { name: "MACD红3区", arg: "", block_code: "PC_MACDH3" }
+      - { name: "MACD绿1区", arg: "", block_code: "PC_MACDG1" }
+      - { name: "MACD绿2区", arg: "", block_code: "PC_MACDG2" }
+      - { name: "MACD绿3区", arg: "", block_code: "PC_MACDG3" }
+      - { name: "MACD绿转红", arg: "", block_code: "PC_MACDLZH" }
+    strategy: []
+    observe: []   # 观测 → 观测_{name}
+    trade: []

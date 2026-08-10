@@ -80,6 +80,83 @@ uv run python scripts\run_gui.py
 endlocal
 """
 
+WRITE = r"""@echo off
+setlocal EnableExtensions
+cd /d "%~dp0"
+chcp 437 >nul
+
+set "PATH=%USERPROFILE%\.local\bin;%USERPROFILE%\.cargo\bin;%PATH%"
+set PYTHONUTF8=1
+set PYTHONIOENCODING=utf-8
+
+where uv >nul 2>nul
+if errorlevel 1 (
+  echo [ERROR] uv not found.
+  echo Install in PowerShell:
+  echo   irm https://astral.sh/uv/install.ps1 ^| iex
+  echo Press any key to exit.
+  pause >nul
+  exit /b 1
+)
+
+echo [1/2] uv sync --extra tdxquant ...
+uv sync --extra tdxquant
+if errorlevel 1 (
+  echo [ERROR] uv sync failed.
+  echo Press any key to exit.
+  pause >nul
+  exit /b 1
+)
+
+echo [2/2] open write GUI ...
+uv run python scripts\run_write.py
+endlocal
+"""
+
+SELECT = r"""@echo off
+setlocal EnableExtensions
+cd /d "%~dp0"
+chcp 437 >nul
+
+set "PATH=%USERPROFILE%\.local\bin;%USERPROFILE%\.cargo\bin;%PATH%"
+set PYTHONUTF8=1
+set PYTHONIOENCODING=utf-8
+
+where uv >nul 2>nul
+if errorlevel 1 (
+  echo [ERROR] uv not found.
+  echo Install in PowerShell:
+  echo   irm https://astral.sh/uv/install.ps1 ^| iex
+  echo Press any key to exit.
+  pause >nul
+  exit /b 1
+)
+
+echo [1/2] uv sync --extra tdxquant ...
+uv sync --extra tdxquant
+if errorlevel 1 (
+  echo [ERROR] uv sync failed.
+  echo Press any key to exit.
+  pause >nul
+  exit /b 1
+)
+
+echo [2/2] select (default dry-run; pass --write to write client) ...
+uv run python scripts\run_select.py %*
+set "ERR=%ERRORLEVEL%"
+if not "%ERR%"=="0" (
+  echo [ERROR] select failed, code %ERR%.
+  echo Press any key to exit.
+  pause >nul
+  exit /b %ERR%
+)
+
+echo [OK] done.
+echo Press any key to exit.
+pause >nul
+endlocal
+"""
+
 
 def write_bat(path: Path, text: str) -> None:
     data = text.replace("\r\n", "\n").replace("\n", "\r\n").encode("ascii")
@@ -89,6 +166,8 @@ def write_bat(path: Path, text: str) -> None:
 def main() -> None:
     write_bat(ROOT / "生成票池.bat", GEN)
     write_bat(ROOT / "打开配置窗口.bat", GUI)
+    write_bat(ROOT / "写入板块.bat", WRITE)
+    write_bat(ROOT / "选股票池.bat", SELECT)
     print("ok")
 
 

@@ -36,7 +36,7 @@ config select.formulas ──► tdxselect ──► output/select/ +（可选�
 |------|------|
 | 整理导出 | `生成票池.bat` / `uv run poolkit generate` |
 | 写板块 | `写入板块.bat` / `uv run tdxwrite ...` |
-| 条件选股 | `选股票池.bat`（默认 dry-run；`--write` 写客户端；`--trade-date` 历史仅本地） |
+| 条件选股 | `选股票池.bat`（默认覆盖写客户端；`--dry-run` 仅本地；`--trade-date` 历史仅本地） |
 | 配置 GUI | `打开配置窗口.bat`（若实现） |
 
 ## CLI 包名

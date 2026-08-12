@@ -29,7 +29,7 @@ select:
   universes:
     - name: "选择范围"
       block_code: "XZFW"
-  kline_count: 120
+  kline_count: 250  # TQ 拉取根数；过小（如=统计周期120）会与客户端少几只
   output_subdir: "select"
   formulas:
     pool:
@@ -186,7 +186,7 @@ output/select/
 
 - `src/tdxselect/` + 复用 `tdxwrite`
 - `poolkit` 不碰 TQ
-- 入口：`uv run tdxselect run` / `选股票池.bat`；`--dry-run` 只写本地；`--trade-date` 历史仅本地
+- 入口：`uv run tdxselect run` / `选股票池.bat`（默认覆盖写客户端）；`--dry-run` 只写本地；`--trade-date` 历史仅本地
 
 ## 6. 验证 / 回滚
 

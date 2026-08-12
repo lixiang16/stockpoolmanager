@@ -26,7 +26,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo [2/2] select (latest dry-run; --write client; --trade-date local-only) ...
+echo [2/2] select (latest write client; --dry-run local-only; --trade-date local-only) ...
 uv run python scripts\run_select.py %*
 set "ERR=%ERRORLEVEL%"
 if not "%ERR%"=="0" (

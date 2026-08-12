@@ -1,7 +1,8 @@
 """bat 入口：条件选股。
 
-默认 dry-run。正式写客户端：加 --write（且不要带 --trade-date）。
-历史回放：加 --trade-date YYYY-MM-DD（仅本地，忽略 --write）。
+最新行情默认覆盖写通达信板块；仅本地时加 --dry-run。
+历史回放：加 --trade-date YYYY-MM-DD（仅本地，绝不写客户端）。
+兼容：仍接受 --write（与默认写入相同，可省略）。
 """
 
 from __future__ import annotations
@@ -49,8 +50,8 @@ def main() -> int:
     log.parent.mkdir(parents=True, exist_ok=True)
 
     as_of = _parse_trade_date_from_argv(sys.argv[1:])
-    # 历史模式强制仅本地；最新日默认 dry-run，--write 才写客户端
-    dry_run = True if as_of is not None else ("--write" not in sys.argv)
+    # 历史模式强制仅本地；最新日默认写客户端覆盖板块，--dry-run 才只写本地
+    dry_run = True if as_of is not None else ("--dry-run" in sys.argv)
 
     try:
         from tdxselect.service import run_select

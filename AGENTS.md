@@ -37,12 +37,21 @@ uv sync                      # 只读导出
 uv sync --extra tdxquant     # 需要写入/选股时（numpy/pandas）
 uv run poolkit generate --no-open
 uv run tdxwrite --probe-only --block-code PC_TEST --block-name 票池_测试写入
-uv run tdxselect run --dry-run
+uv run tdxselect run                     # 最新行情 + 覆盖通达信板块
+uv run tdxselect run --dry-run           # 仅本地
 uv run tdxselect run --trade-date 2026-08-07   # 历史仅本地，不写通达信
 uv run pytest
 ```
 
 一键：`生成票池.bat` / `打开配置窗口.bat` / `写入板块.bat` / `选股票池.bat`
+
+备用通达信全量板块（只读）：
+
+```text
+uv run poolkit export-blocks --blocknew-dir D:/TDX/T0002/blocknew --out-dir output/tdx_alt
+```
+
+一键：`生成票池.bat` / `打开配置窗口.bat` / `写入板块.bat` / `选股票池.bat` / `导出备用板块.bat`
 
 ## 5. 数据边界（Human Gate）
 
@@ -79,7 +88,7 @@ uv run pytest
 
 - 「只要导出」→ 只动 `poolkit`，不要引入 tqcenter。
 - 「建/改客户端板块」→ `tdxwrite`，显示名遵守板块约定。
-- 「条件选股归档+覆盖」→ `tdxselect`（配置 `select:`）；默认最新行情；`--trade-date` 历史仅本地且禁止写板块；`arg` 留空则用通达信公式默认参数；整次运行共用一次 TQ 会话；`poolkit` 仍不写通达信。
+- 「条件选股归档+覆盖」→ `tdxselect`（配置 `select:`）；默认最新行情并覆盖写板块；`--dry-run` 仅本地；`--trade-date` 历史仅本地且禁止写板块；`arg` 留空则用通达信公式默认参数；整次运行共用一次 TQ 会话；`poolkit` 仍不写通达信。
 - 「周末生成日期」→ 行情日期来自日线最后一根 K，不是 `.blk` mtime。
 - 「要不要加下单」→ **不要**；直接拒绝并指向本节红线。
 

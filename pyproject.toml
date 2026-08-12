@@ -5,6 +5,7 @@ description = "通达信自定义板块解析与票池整理"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "openpyxl>=3.1.5",
     "pyyaml>=6.0.3",
 ]
 

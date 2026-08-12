@@ -40,7 +40,7 @@ class SelectConfig:
 
     universes: list[UniverseDef]
     formulas: FormulasByLevel
-    kline_count: int = 120
+    kline_count: int = 250
     output_subdir: str = "select"
     export_dir: Path = Path("output")
     blocknew_dir: Path | None = None
@@ -110,7 +110,7 @@ def load_select_config(path: Path | str | None = None) -> SelectConfig:
     if total == 0:
         raise ValueError("select.formulas 下至少配置一个公式")
 
-    kline_count = int(select.get("kline_count") or 120)
+    kline_count = int(select.get("kline_count") or 250)
     if kline_count <= 0:
         raise ValueError("select.kline_count 须为正整数")
     output_subdir = str(select.get("output_subdir") or "select").strip() or "select"

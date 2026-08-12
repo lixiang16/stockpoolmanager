@@ -45,14 +45,14 @@ description: >-
 - `poolkit` **永不**写回通达信；写入只走 `tdxwrite` / `tdxselect` 显式写路径。
 - 不提交本机 `config.yaml`、密钥、绝对路径进公开仓。
 - 改命名 / 导出列 / 行情日期逻辑：先改 `docs/板块约定.md` 或 spec，再改代码。
-- 历史选股 `--trade-date`：**只写本地**，禁止写通达信板块（即使 `--write`）。
+- 历史选股 `--trade-date`：**只写本地**，禁止写通达信板块。
 - 「买卖」是层级标签，不是交易能力。
 
 ## 验收（重建完成宣称前）
 
 1. **必过**：`uv run --extra tdxquant pytest`（无通达信也应绿；优先 Python 3.13 若 3.12 遇 DLL 问题）。
-2. **有通达信且已登录**：`poolkit generate --no-open`；`tdxselect run --dry-run`。
-3. **写客户端**：仅用户明确说写/`--write` 后才跑；默认不做。
+2. **有通达信且已登录**：`poolkit generate --no-open`；可选 `tdxselect run --dry-run` 先看本地。
+3. **写客户端**：`tdxselect run` / `选股票池.bat` 默认覆盖写板块；仅本地时显式 `--dry-run`。
 
 ## 同步义务
 

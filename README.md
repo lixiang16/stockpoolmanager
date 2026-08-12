@@ -66,12 +66,12 @@ uv run tdxwrite --block-code PC_TEST --block-name 票池_测试写入 --clear
 
 ```text
 uv sync --extra tdxquant
-uv run tdxselect run --dry-run                     # 最新行情，只写本地
 uv run tdxselect run                               # 最新行情 + 覆盖通达信板块
+uv run tdxselect run --dry-run                     # 最新行情，只写本地
 uv run tdxselect run --trade-date 2026-08-07       # 历史日：仅本地，绝不写板块
 ```
 
-双击 **`选股票池.bat`** 默认最新行情 dry-run；加 `--write` 才写客户端。加 `--trade-date YYYY-MM-DD` 为历史回放（**仅本地**，`--write` 无效）。历史 = 当前公式 + 当前选股范围成分 + 该日行情，不是公式/板块快照重放。
+双击 **`选股票池.bat`** 默认最新行情并**覆盖写客户端**；加 `--dry-run` 只写本地。加 `--trade-date YYYY-MM-DD` 为历史回放（**仅本地**，不会写板块）。历史 = 当前公式 + 当前选股范围成分 + 该日行情，不是公式/板块快照重放。
 
 本地产出在 `output/select/`（各公式成分 / **选股明细总表** / 选股汇总 / 选股范围 / 运行报告）。  
 选股 CSV 为**精简表头**（详见 [选股设计规格](docs/superpowers/specs/2026-08-10-macd七区选股票池-design.md) §4）：公式成分含代码/名称/TQ代码/层级/公式/板块ID/日期；选股明细为人读总表。

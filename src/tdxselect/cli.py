@@ -29,7 +29,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     run_p = sub.add_parser(
         "run",
-        help="执行选股（默认最新行情；--trade-date 历史仅本地）",
+        help="执行选股（默认最新行情并覆盖写板块；--dry-run 仅本地；--trade-date 历史仅本地）",
     )
     run_p.add_argument(
         "-c",

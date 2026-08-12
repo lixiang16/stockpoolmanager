@@ -15,8 +15,8 @@
 | 目的 | 做法 |
 |------|------|
 | 只整理导出 | `生成票池.bat` 或 `uv run poolkit generate` |
-| 选股只看本地 | `选股票池.bat` 或 `tdxselect run --dry-run` |
-| 选股并写客户端 | `选股票池.bat --write` 或 `tdxselect run`（无 dry-run） |
+| 选股并覆盖客户端 | `选股票池.bat` 或 `tdxselect run` |
+| 选股只看本地 | `选股票池.bat --dry-run` 或 `tdxselect run --dry-run` |
 | 历史日回放 | `tdxselect run --trade-date YYYY-MM-DD`（**绝不**写板块） |
 | 单独写/测板块 | `tdxwrite` / `写入板块.bat`（显式任务） |
 
@@ -30,7 +30,7 @@
 
 ## Agent：必须用户明确同意后才执行
 
-- 任何会 `create_sector` / `send_user_block` 的命令（含 `tdxselect` 非 dry-run、`--write`、`写入板块.bat`）。
+- 任何会 `create_sector` / `send_user_block` 的命令（含 `tdxselect` 默认写入、非 dry-run、`写入板块.bat`）。
 - `--clear`、清空成分、批量覆盖多板块、删除客户端板块。
 - 提交 git（仅用户要求时）；push 更要明确要求。
 - 改本机通达信目录下的文件（应用不直接改 blocknew；禁止手改扫盘）。

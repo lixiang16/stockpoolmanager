@@ -40,7 +40,8 @@ select:
   universes:
     - name: "选择范围"
       block_code: "XZFW"
-  kline_count: 120
+  # TQ 拉取 K 线根数（须大于公式统计周期，过小会与客户端条件选股不一致；MACD 七区建议 ≥250）
+  kline_count: 250
   output_subdir: "select"
   formulas:
     pool:
